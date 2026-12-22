@@ -1,0 +1,37 @@
+{
+  "name": "agent-usage",
+  "version": "0.3.0",
+  "description": "Small desktop widget showing plan usage for Claude, ChatGPT/Codex and Grok, and what your Claude Code sessions are doing",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "local.agent-usage",
+    "productName": "Agent Usage",
+    "afterPack": "./sign.js",
+    "files": [
+      "main.js",
+      "preload.js",
+      "usage.js",
+      "index.html",
+      "themes/*"
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "zip"
+    },
+    "linux": {
+      "target": "tar.gz",
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

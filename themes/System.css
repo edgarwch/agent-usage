@@ -1,0 +1,25 @@
+/* The standard look, and the simplest starting point for your own theme.
+   Change a colour, save, then pick the theme again in the menu to see it.
+
+   Any CSS works. The parts are: body, header, h1, section (one per agent), h2,
+   .row, .value, .bar (--percent and --level are set for you), small, .note, li (one per
+   running session, with class working, waiting or idle), footer, button.
+   A picture placed next to this file works too:
+   body { background: url("picture.jpg") center / cover; } */
+:root {
+  color-scheme: light dark;
+  --font: system-ui, sans-serif;
+  --corner: 12px;
+
+  /* light-dark(colour in light mode, colour in dark mode) */
+  --background: light-dark(#ffffff, #1b1b1b);
+  --text: light-dark(#161616, #f4f4f4);
+  --muted: light-dark(#5c5c5c, #ababab);
+  --line: light-dark(#d4d4d4, #414141);
+  --button: light-dark(#f2f2f2, #2e2e2e);
+
+  /* Bars */
+  --ok: light-dark(#0a8f1e, #2fc447);
+  --warn: light-dark(#b56a00, #fbb315);   /* from 70% */
+  --danger: light-dark(#c9282a, #ff6b63); /* from 90% */
+}

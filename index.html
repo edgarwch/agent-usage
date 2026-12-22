@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' file:; img-src file: data:; font-src file: data:">
+<title>Agent Usage</title>
+<style>
+  /* Layout only. The looks are in themes/, and each theme loads after this. */
+  * { box-sizing: border-box; }
+  html { background: linear-gradient(#0000, #0000); } /* without its own background, the body's would fill the whole window */
+  body { position: relative; isolation: isolate; margin: 0; font: 13px/1.35 var(--font); color: var(--text); background: var(--background); border: 1px solid var(--line); border-radius: var(--corner); cursor: default; user-select: none; }
+  header { display: flex; align-items: center; gap: 2px; padding: 8px 8px 8px 16px; -webkit-app-region: drag; }
+  h1 { flex: 1; margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+  button { -webkit-app-region: no-drag; font: inherit; color: var(--text); background: var(--button); border: 1px solid var(--line); border-radius: 6px; padding: 3px 12px; }
+  button:hover { border-color: currentColor; }
+  button:focus-visible { outline: 2px solid var(--ok); outline-offset: 1px; }
+  header button { width: 26px; height: 26px; padding: 5px; color: var(--muted); background: none; border-color: transparent; }
+  svg { display: block; fill: none; stroke: currentColor; }
+  section { margin: 0 16px 14px; }
+  h2 { margin: 0 0 6px; font-size: 13px; }
+  .row { --level: var(--ok); display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .row.warn { --level: var(--warn); }
+  .row.danger { --level: var(--danger); }
+  .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--level) 22%, transparent); }
+  .bar::before { content: ""; display: block; width: var(--percent); height: 100%; border-radius: inherit; background: var(--level); }
+  ul { list-style: none; margin: 0; padding: 0 0 4px; }
+  ul:empty { display: none; }
+  li { --level: var(--muted); display: flex; align-items: center; gap: 7px; font-size: 12px; line-height: 20px; }
+  li.working { --level: var(--ok); }
+  li.waiting { --level: var(--warn); }
+  li::before { content: ""; flex: none; width: 7px; height: 7px; border: 1px solid var(--level); border-radius: 50%; }
+  li:not(.idle)::before { background: var(--level); }
+  li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li em { font-style: normal; color: var(--muted); }
+  li.waiting em { font-weight: 600; color: var(--text); }
+  small, .note { font-size: 12px; color: var(--muted); }
+  .note { margin: 0; overflow-wrap: anywhere; user-select: text; cursor: text; }
+  main > .note { margin: 0 16px 14px; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 14px; }
+</style>
+<link id="skin" rel="stylesheet">
+<header>
+  <h1>Agent Usage</h1>
+  <button aria-label="Settings" title="Settings" onclick="app.menu()"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke-width="2.6" stroke-dasharray="2.36 2.35"/><circle cx="8" cy="8" r="3.7" stroke-width="2.4"/></svg></button>
+  <button aria-label="Hide" title="Hide" onclick="app.hide()"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-width="1.7"/></svg></button>
+</header>
+<main id="list"></main>
+<footer><small id="time" role="status"></small><button onclick="app.refresh()">Refresh</button></footer>
+<script>
+  const el = (tag, text = '', cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+  const when = (ms, day) => new Date(ms).toLocaleString([], { ...day, hour: 'numeric', minute: '2-digit' });
+
+  function row(name, { label, percent, resetsAt }) {
+    const box = el('div', '', `row ${percent >= 90 ? 'danger' : percent >= 70 ? 'warn' : ''}`);
+    box.style.setProperty('--percent', `${Math.min(percent, 100)}%`);
+    const value = el('span', ' used', 'value');
+    value.prepend(el('b', `${Math.round(percent)}%`));
+    box.append(el('span', label), value, Object.assign(el('div', '', 'bar'), { role: 'meter', ariaLabel: `${name}, ${label}`, ariaValueNow: Math.round(percent) }));
+    if (resetsAt) box.append(el('small', `Resets ${when(resetsAt, { weekday: 'short' })}`));
+    return box;
+  }
+
+  function session({ name, doing, text }) {
+    const item = Object.assign(el('li', '', doing), { title: name });
+    item.append(el('span', name), el('em', text));
+    return item;
+  }
+
+  // Both are called from main.js.
+  function render({ cards, busy, updated }) {
+    list.replaceChildren(...cards.map(({ name, limits = [], note, sessions = [] }) => {
+      const card = el('section'), running = el('ul');
+      running.append(...sessions.map(session));
+      card.append(el('h2', name), ...(note ? [el('p', note, 'note')] : []), ...limits.map((l) => row(name, l)), running);
+      return card;
+    }));
+    if (!cards.length) list.append(el('p', 'No agents to show. Pick some with the settings button above.', 'note'));
+    document.body.ariaBusy = busy;
+    time.textContent = busy || !updated ? 'Checking…' : `Updated ${when(updated)}`;
+    return document.documentElement.offsetHeight;
+  }
+  function setTheme(href) {
+    return new Promise((done) => {
+      const next = Object.assign(el('link'), { rel: 'stylesheet', href });
+      next.onload = next.onerror = () => { skin.remove(); next.id = 'skin'; done(); };
+      skin.after(next);
+    });
+  }
+</script>
+</html>

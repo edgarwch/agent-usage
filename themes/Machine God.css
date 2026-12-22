@@ -1,0 +1,64 @@
+/* Machine God: a shrine-console of iron and brass with phosphor screens. Original artwork, no game assets.
+   For a quick recolour, change the values in :root. The cog, wings and seal are drawings with colours of their own. */
+:root {
+  color-scheme: dark;
+  --font: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --title: Copperplate, "Copperplate Gothic Bold", "Palatino Linotype", Palatino, "URW Palladio L", P052, serif;
+  --text: #b4ffc6;
+  --muted: #74cf8e;
+  --ok: #4dff88;
+  --warn: #ffc14d;
+  --danger: #ff6242;
+  --screen: #06110a;
+  --brass-light: #f1d795;
+  --brass: #b1822f;
+  --brass-dark: #53370f;
+  --robe: #7c1414;
+  --parchment: #e4d2a6;
+  --shape: polygon(0 22px, 7px 15px, 7px 7px, 15px 7px, 22px 0, calc(100% - 22px) 0, calc(100% - 15px) 7px, calc(100% - 7px) 7px, calc(100% - 7px) 15px, 100% 22px, 100% calc(100% - 22px), calc(100% - 7px) calc(100% - 15px), calc(100% - 7px) calc(100% - 7px), calc(100% - 15px) calc(100% - 7px), calc(100% - 22px) 100%, 22px 100%, 15px calc(100% - 7px), 7px calc(100% - 7px), 7px calc(100% - 15px), 0 calc(100% - 22px));
+}
+/* The cog stands above the frame and turns while the agents are being checked. */
+html::before { content: ""; position: absolute; z-index: 1; top: 0; left: calc(50% - 35px); width: 70px; height: 70px; pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbe7b2'/><stop offset='.45' stop-color='%23b1822f'/><stop offset='1' stop-color='%2353370f'/></linearGradient><radialGradient id='r' cx='.38' cy='.32' r='.75'><stop offset='0' stop-color='%23ffe3d6'/><stop offset='.22' stop-color='%23ff5a36'/><stop offset='.65' stop-color='%23a01208'/><stop offset='1' stop-color='%23250302'/></radialGradient></defs><circle r='42' fill='none' stroke='%231a1008' stroke-width='16' stroke-dasharray='14 7.99' stroke-dashoffset='1'/><circle r='42' fill='none' stroke='url(%23b)' stroke-width='12' stroke-dasharray='12 9.99'/><circle r='31' fill='%2317100a' stroke='url(%23b)' stroke-width='11'/><g stroke='url(%23b)' stroke-width='5'><path d='M0-27V27'/><path d='M-27 .01H27'/><path d='M-19-19L19 19'/><path d='M19-19L-19 19'/></g><circle r='16' fill='%2317100a' stroke='%23d9b566' stroke-width='3'/><circle r='12' fill='url(%23r)'/></svg>") center / contain; }
+/* Wax seal with two strips of parchment, hanging off the frame. */
+html::after { content: ""; position: absolute; z-index: 1; bottom: 0; left: 20px; width: 46px; height: 62px; pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 62'><g fill='%23e4d2a6' stroke='%236e5426' stroke-width='.8'><path d='M12 22L5 58l5-2 4 4 6-36z'/><path d='M24 24l4 34 4-3 5 3-3-36z'/></g><g stroke='%235b4320' stroke-width='1'><path d='M12.500 38l4.500.8M11.500 43l4.500.8M10.500 48l3 .6M29 38l5-.6M29.500 43l5-.6M30 48l3-.4'/></g><path d='M23 2c5-1 8 2 12 5s6 6 6 11-1 9-5 12-8 5-13 5-10-1-13-5-6-7-5-12 1-9 5-12 8-4 13-4z' fill='%238e1717' stroke='%23430707'/><circle cx='23' cy='18.500' r='11' fill='%23751010' stroke='%23b43a30'/><circle cx='23' cy='18.500' r='6.500' fill='none' stroke='%23c9564a' stroke-width='3' stroke-dasharray='2.550 2.550'/><circle cx='23' cy='18.500' r='4' fill='none' stroke='%23c9564a' stroke-width='2'/></svg>") center / contain; }
+
+body { margin: 24px 4px 18px; border: 0; background: none; }
+body::before, body::after { content: ""; position: absolute; z-index: -1; clip-path: var(--shape); }
+body::before { inset: 0; z-index: -2; background: linear-gradient(160deg, var(--brass-light), var(--brass) 25%, var(--brass-dark) 55%, var(--brass) 80%, var(--brass-light)); }
+body::after { inset: 3px; --rivet: radial-gradient(circle at 40% 35%, var(--brass-light) .5px, var(--brass) 1.5px, var(--brass-dark) 2.5px, #0009 3px, transparent 3.5px); background:
+  var(--rivet) 2px 26px / 8px 42px repeat-y, var(--rivet) right 2px top 26px / 8px 42px repeat-y,
+  repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 3px), linear-gradient(#40352e, #1c1613 40%, #2a221d); }
+
+header { position: relative; display: grid; grid-template-columns: 26px 1fr 26px; align-items: start; padding: 10px 13px 11px; }
+/* Brass wings on both sides of the cog. */
+header::before, header::after { content: ""; position: absolute; top: 12px; left: calc(50% - 114px); width: 82px; height: 32px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 82 32'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='.6'><stop offset='0' stop-color='%2353370f'/><stop offset='.35' stop-color='%23f1d795'/><stop offset='1' stop-color='%238a6220'/></linearGradient></defs><g fill='url(%23b)' stroke='%23120b05'><path d='M82 1H3l8 7h71z'/><path d='M82 11H16l8 7h58z'/><path d='M82 21H31l8 7h43z'/></g></svg>") center / contain no-repeat; }
+header::after { left: auto; right: calc(50% - 114px); transform: scaleX(-1); }
+h1 { grid-area: 1 / 1 / 2 / 4; padding-top: 41px; text-align: center; font: 700 17px/1 var(--title); letter-spacing: .1em; text-transform: uppercase; color: var(--brass-light); text-shadow: 0 -1px 0 #000, 0 0 10px #d99b3f66; }
+header button { grid-area: 1 / 1; color: var(--brass-light); }
+header button:last-child { grid-column: 3; }
+
+section { margin: 0 16px 12px; padding: 0 10px 4px; border: 1px solid #000; outline: 1px solid var(--brass); background: repeating-linear-gradient(0deg, #00000059 0 1px, transparent 1px 3px), radial-gradient(90% 90% at 50% 40%, #0f2b19, var(--screen)); box-shadow: inset 0 0 16px #000; }
+h2 { margin: 0 -10px 9px; padding: 5px 10px 4px; font: 700 13px/1 var(--title); letter-spacing: .08em; text-transform: uppercase; color: #251604; text-shadow: 0 1px 0 #ffefc080; background: linear-gradient(var(--brass-light), var(--brass) 60%, #8a6220); border-bottom: 1px solid #000; }
+.row, .note, li { font-size: 12px; text-shadow: 0 0 6px color-mix(in srgb, currentColor 55%, transparent); }
+.value b { color: var(--level); }
+section .note { padding-bottom: 8px; }
+main > .note { margin: 0 22px 14px; }
+small { font-size: 11px; }
+.bar { height: 14px; padding: 2px; border: 1px solid color-mix(in srgb, var(--level) 60%, transparent); border-radius: 0; background-clip: content-box; }
+.bar::before { background: repeating-linear-gradient(90deg, var(--level) 0 5px, transparent 5px 7px); }
+
+li:not(.idle)::before { box-shadow: 0 0 6px var(--level); }
+li.waiting em { color: var(--warn); }
+
+footer { padding: 0 18px 16px 72px; }
+footer small { padding: 3px 13px; color: #3a2509; background: linear-gradient(90deg, #c2a86f, var(--parchment) 20% 80%, #c2a86f); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%, 6px 50%); font: italic 12px/1.2 "Palatino Linotype", Palatino, P052, serif; }
+footer button { padding: 5px 12px 4px; border: 1px solid var(--brass); border-radius: 2px; font: 700 13px/1 var(--title); letter-spacing: .06em; color: #ffe9bd; background: linear-gradient(#a32020, var(--robe) 50%, #560c0c); box-shadow: 0 0 0 1px #000, inset 0 1px 0 #ffffff40; }
+button:focus-visible { outline-color: var(--brass-light); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([aria-busy=true])::before { animation: turn 8s linear infinite; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+}
